@@ -1,0 +1,19 @@
+node_modules/
+
+# Cypress generated files
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# Logs and temporary files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+*.tmp
+.DS_Store
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
