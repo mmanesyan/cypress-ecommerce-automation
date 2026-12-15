@@ -115,7 +115,7 @@ npx cypress run --browser chrome --spec "cypress/e2e/signup.cy.js"
 
 ## Continuous Integration
 
-The [Cypress E2E workflow](.github/workflows/cypress.yml) runs the full suite in headless Chrome on GitHub Actions:
+The [Cypress E2E workflow](.github/workflows/cypress.yml) runs the full suite headlessly (Cypress's bundled Electron browser) on GitHub Actions:
 
 - on every push and pull request
 - weekly, to catch changes on the live demo site

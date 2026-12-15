@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Run Cypress suite in Chrome
+    name: Run Cypress suite
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -25,9 +25,9 @@ jobs:
           cache: npm
 
       - name: Install dependencies and run Cypress
+        # Uses Cypress's bundled Electron browser, which is pinned to the
+        # Cypress version and is not affected by runner Chrome updates.
         uses: cypress-io/github-action@v6
-        with:
-          browser: chrome
 
       - name: Upload failure screenshots
         if: failure()
