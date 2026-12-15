@@ -1,5 +1,7 @@
 # Cypress Automation Portfolio
 
+[![Cypress E2E](https://github.com/mmanesyan/cypress-ecommerce-automation/actions/workflows/cypress.yml/badge.svg)](https://github.com/mmanesyan/cypress-ecommerce-automation/actions/workflows/cypress.yml)
+
 This project demonstrates Cypress and JavaScript end-to-end testing against the [Automation Exercise](https://www.automationexercise.com) demo e-commerce website.
 
 The objective is to show practical QA automation skills through readable scenarios, reusable helpers, retryable assertions, and cleanup of test accounts created during authentication flows.
@@ -14,6 +16,7 @@ The objective is to show practical QA automation skills through readable scenari
 - Cypress 16.1.0
 - Node.js and npm
 - Fedora/Linux
+- GitHub Actions (continuous integration)
 
 ## Test Coverage
 
@@ -49,6 +52,8 @@ The payment details are demo data for the test website. No real payment credenti
 
 ```text
 cypress-automation/
+  .github/workflows/
+    cypress.yml
   cypress/
     e2e/
       login.cy.js
@@ -108,18 +113,21 @@ Run a single spec:
 npx cypress run --browser chrome --spec "cypress/e2e/signup.cy.js"
 ```
 
-## Verification Results
+## Continuous Integration
 
-The previous local verification reported 15 passing tests, 0 failing tests, Cypress 16.1.0, Chrome 153 headless, and an execution time of 2 minutes 1 second. That result was supplied as historical project evidence and is not presented as the result of the current run.
+The [Cypress E2E workflow](.github/workflows/cypress.yml) runs the full suite in headless Chrome on GitHub Actions:
 
-During the current review, JavaScript syntax checks passed for all Cypress source files. The latest unbounded `npm test` attempt remained silent for more than two minutes, produced no Cypress summary or visible browser process, and was stopped after the runner-startup hang was confirmed; its shell exit code was 132. A previous bounded attempt exited with code 124. Therefore, current pass/fail counts could not be re-verified in this environment. Run `npm test` locally and record the Cypress summary before publishing execution evidence.
+- on every push and pull request
+- weekly, to catch changes on the live demo site
+- on demand from the **Actions** tab (*Run workflow*)
+
+Each run publishes a test summary on its workflow page. If a test fails, the Cypress screenshots are uploaded as the `cypress-screenshots` artifact. The badge at the top of this README shows the status of the latest run.
 
 ## Known Limitations
 
 - The tests depend on a public demo site, so availability, shared data, advertisements, and third-party scripts can affect execution.
 - Authentication scenarios create unique demo accounts and delete them through the website UI after successful flows.
 - If a test fails after creating an account, a temporary account may remain because API cleanup behavior was not verified or added.
-- No execution screenshot is included because the current run did not complete. Capture a genuine terminal screenshot after a successful local run and save it as `docs/evidence/cypress-run-summary.png`.
 
 ## License
 
